@@ -48,14 +48,14 @@
             <Enumeration label="SAVED" value="0xF0F0" />
             <Enumeration label="NOT_SAVED"  value="0x0F0F"  />
           </EnumerationList>
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned" />
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"  byteOrder="${CFE_MISSION/DATA_BYTE_ORDER}" />
       </EnumeratedDataType>
 
       <EnumeratedDataType name="BITMASK">
           <EnumerationList>
             <Enumeration label="NONE" value="0x7FFFFFFF" />
           </EnumerationList>
-          <IntegerDataEncoding sizeInBits="32" encoding="unsigned" />
+          <IntegerDataEncoding sizeInBits="32" encoding="unsigned"  byteOrder="${CFE_MISSION/DATA_BYTE_ORDER}" />
       </EnumeratedDataType>
 
       <EnumeratedDataType name="ALL">
@@ -63,7 +63,7 @@
             <Enumeration label="ACTIONPOINTS" value="0xFFFF" />
             <Enumeration label="WATCHPOINTS"  value="0xFFFF"  />
           </EnumerationList>
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned" />
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"  byteOrder="${CFE_MISSION/DATA_BYTE_ORDER}" />
       </EnumeratedDataType>
 
       <EnumeratedDataType name="STATE">
@@ -193,7 +193,7 @@
             <Enumeration label="NOT" value="0xFFF4" shortDescription="NOT operator" />
             <Enumeration label="EQUAL" value="0xFFF5" shortDescription="EQUAL operator" />
           </EnumerationList>
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned" />
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"  byteOrder="${CFE_MISSION/DATA_BYTE_ORDER}" />
       </EnumeratedDataType>
 
       <ContainerDataType name="MultiType" shortDescription="base type for value buffer (empty)" />
