@@ -19,6 +19,7 @@ set(LC_MISSION_CONFIG_FILE_LIST
   lc_msgstruct.h
   lc_msgdefs.h
   lc_msg.h
+  lc_perfids.h
   lc_tblstruct.h
   lc_tbldefs.h
   lc_tbl.h

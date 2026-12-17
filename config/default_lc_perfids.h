@@ -20,8 +20,8 @@
  * @file
  *   CFS Limit Checker (LC) Application Performance IDs
  */
-#ifndef LC_PERFIDS_H
-#define LC_PERFIDS_H
+#ifndef DEFAULT_LC_PERFIDS_H
+#define DEFAULT_LC_PERFIDS_H
 
 /**
  * \ingroup cfslcmissioncfg
