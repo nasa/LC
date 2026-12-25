@@ -40,6 +40,19 @@
 ** Examples
 ** (note that comment delimiters have been changed to '**')
 **
+** Initialize the ComparisonValue member that matches DataType. The _BE and
+** _LE suffixes specify the byte order in the message. Both use the same
+** member in the table.
+**
+**    DataType                                          ComparisonValue member
+**    LC_DATA_WATCH_BYTE                                Signed8
+**    LC_DATA_WATCH_UBYTE                               Unsigned8
+**    LC_DATA_WATCH_WORD_BE,   LC_DATA_WATCH_WORD_LE    Signed16
+**    LC_DATA_WATCH_UWORD_BE,  LC_DATA_WATCH_UWORD_LE   Unsigned16
+**    LC_DATA_WATCH_DWORD_BE,  LC_DATA_WATCH_DWORD_LE   Signed32
+**    LC_DATA_WATCH_UDWORD_BE, LC_DATA_WATCH_UDWORD_LE  Unsigned32
+**    LC_DATA_WATCH_FLOAT_BE,  LC_DATA_WATCH_FLOAT_LE   Float32
+**
 ** Incremental tests on the same data point:
 ** (see lc_def_adt.c for companion actionpoint definitions)
 **
@@ -52,7 +65,7 @@
 **        .BitMask                    = LC_BITMASK_NONE,
 **        .CustomFuncArgument         = 0,
 **        .ResultAgeWhenStale         = 0,
-**        .ComparisonValue.Unsigned16in32.Unsigned16 = 3417,
+**        .ComparisonValue.Unsigned16 = 3417,
 **    },
 **
 **    ** #113 (Diviner - low s/c bus voltage, level 2) **
@@ -64,7 +77,7 @@
 **        .BitMask                    = LC_BITMASK_NONE,
 **        .CustomFuncArgument         = 0,
 **        .ResultAgeWhenStale         = 0,
-**        .ComparisonValue.Unsigned16in32.Unsigned16 = 3319,
+**        .ComparisonValue.Unsigned16 = 3319,
 **    },
 **
 ** Use of bitmasking and a custom function:

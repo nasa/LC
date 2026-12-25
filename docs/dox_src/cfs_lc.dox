@@ -271,6 +271,11 @@
   an array of these entries sized by the configuration parameter #LC_MAX_WATCHPOINTS.
   The zero based index into this table is used by LC as the Watchpoint ID.
 
+  Initialize the member of #LC_MultiType_t that matches the watchpoint's data type.
+  For example, both #LC_DATA_WATCH_UWORD_BE and #LC_DATA_WATCH_UWORD_LE use
+  <code>.ComparisonValue.Unsigned16</code>. The byte order applies to the incoming message.
+  See the examples in lc_def_wdt.c for the member to use with each data type.
+
   <H2>Actionpoint Definition Table (ADT)</H2>
 
   The structure of a single actionpoint definition is defined by #LC_ADTEntry_t. The ADT is
