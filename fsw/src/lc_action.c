@@ -84,7 +84,6 @@ void LC_SampleSingleAP(uint16 APNumber)
     uint8 CurrentAPState;
     uint8 PreviousResult;
     uint8 CurrentResult;
-    char  EventText[CFE_MISSION_EVS_MAX_MESSAGE_LENGTH];
 
     /*
     ** We only do the sample if the actionpoint is active
@@ -160,19 +159,16 @@ void LC_SampleSingleAP(uint16 APNumber)
                         LC_AppData.RTSExecCount++;
 
                         /*
-                        ** Copy event text specific to this action and
-                        ** add our trailer with AP specific info making
-                        ** sure we won't exceed our character buffer.
+                        ** Send the event text specific to this action with
+                        ** our trailer. The text comes from the table, so it
+                        ** must not be used as the format string and might
+                        ** not be terminated.
                         */
-                        snprintf(EventText,
-                                 CFE_MISSION_EVS_MAX_MESSAGE_LENGTH,
-                                 "%s %s",
-                                 LC_OperData.ADTPtr[APNumber].EventText,
-                                 LC_AP_EVENT_TAIL_STR);
-
                         CFE_EVS_SendEvent(LC_OperData.ADTPtr[APNumber].EventID,
                                           LC_OperData.ADTPtr[APNumber].EventType,
-                                          EventText,
+                                          "%.*s " LC_AP_EVENT_TAIL_STR,
+                                          (int)sizeof(LC_OperData.ADTPtr[APNumber].EventText),
+                                          LC_OperData.ADTPtr[APNumber].EventText,
                                           APNumber,
                                           LC_OperData.ARTPtr[APNumber].ConsecutiveFailCount,
                                           LC_OperData.ADTPtr[APNumber].RTSId);

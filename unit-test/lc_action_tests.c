@@ -251,6 +251,59 @@ void LC_SampleSingleAP_Test_ActiveRequestRTS(void)
     UtAssert_INT32_EQ(context_CFE_EVS_SendEvent[0].EventType, LC_OperData.ADTPtr[APNumber].EventType);
 }
 
+/* Formats the event the way EVS does, so that the text can be checked and not only the format string */
+static void UT_Handler_FormatEvent(void *UserObj, UT_EntryKey_t FuncKey, const UT_StubContext_t *Context, va_list va)
+{
+    vsnprintf(UserObj,
+              CFE_MISSION_EVS_MAX_MESSAGE_LENGTH,
+              UT_Hook_GetArgValueByName(Context, "Spec", const char *),
+              va);
+}
+
+void LC_SampleSingleAP_Test_ActiveRequestRTSEventText(void)
+{
+    uint16 APNumber = 0;
+    char   Message[CFE_MISSION_EVS_MAX_MESSAGE_LENGTH];
+    char   Expected[CFE_MISSION_EVS_MAX_MESSAGE_LENGTH];
+    char   FullText[sizeof(LC_OperData.ADTPtr[APNumber].EventText) + 1];
+
+    UT_SetVaHandlerFunction(UT_KEY(CFE_EVS_SendEvent), UT_Handler_FormatEvent, Message);
+
+    LC_AppData.CurrentLCState                   = LC_STATE_ACTIVE;
+    LC_OperData.WRTPtr[0].WatchResult           = LC_WATCH_TRUE;
+    LC_OperData.ADTPtr[APNumber].RPNEquation[0] = 0;
+    LC_OperData.ADTPtr[APNumber].RPNEquation[1] = LC_RPN_EQUAL;
+    LC_OperData.ADTPtr[APNumber].RTSId          = 7;
+    LC_OperData.ADTPtr[APNumber].EventType      = CFE_EVS_EventType_ERROR;
+    LC_OperData.ARTPtr[APNumber].ActionResult   = LC_ACTION_FAIL;
+    LC_OperData.ARTPtr[APNumber].CurrentState   = LC_APSTATE_ACTIVE;
+
+    /* A percent sign in the table text is not a conversion ("% d" would be one) */
+    strncpy(LC_OperData.ADTPtr[APNumber].EventText,
+            "Below 20% discharged",
+            sizeof(LC_OperData.ADTPtr[APNumber].EventText));
+
+    LC_SampleSingleAP(APNumber);
+
+    UtAssert_STRINGBUF_EQ(Message,
+                          sizeof(Message),
+                          "Below 20% discharged : AP = 0, FailCount = 1, RTS = 7",
+                          UTASSERT_STRINGBUF_NULL_TERM);
+
+    /* Text that fills the field has no terminator, so the next table entry must not be read */
+    memset(FullText, 'A', sizeof(FullText) - 1);
+    FullText[sizeof(FullText) - 1] = '\0';
+    memset(LC_OperData.ADTPtr[APNumber].EventText, 'A', sizeof(LC_OperData.ADTPtr[APNumber].EventText));
+    memset(&LC_OperData.ADTPtr[APNumber + 1], 'Z', 1);
+    snprintf(Expected, sizeof(Expected), "%s : AP = 0, FailCount = 2, RTS = 7", FullText);
+
+    LC_OperData.ARTPtr[APNumber].CurrentState = LC_APSTATE_ACTIVE;
+
+    LC_SampleSingleAP(APNumber);
+
+    UtAssert_STRINGBUF_EQ(Message, sizeof(Message), Expected, UTASSERT_STRINGBUF_NULL_TERM);
+}
+
 void LC_SampleSingleAP_Test_APFailWhileLCStatePassive(void)
 {
     uint16 APNumber = 0;
@@ -1779,6 +1832,10 @@ void UtTest_Setup(void)
                LC_Test_Setup,
                LC_Test_TearDown,
                "LC_SampleSingleAP_Test_ActiveRequestRTS");
+    UtTest_Add(LC_SampleSingleAP_Test_ActiveRequestRTSEventText,
+               LC_Test_Setup,
+               LC_Test_TearDown,
+               "LC_SampleSingleAP_Test_ActiveRequestRTSEventText");
     UtTest_Add(LC_SampleSingleAP_Test_APFailWhileLCStatePassive,
                LC_Test_Setup,
                LC_Test_TearDown,
